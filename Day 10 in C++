@@ -1,0 +1,43 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        // Hash map: sorted word -> list of anagrams
+        unordered_map<string, vector<string>> mp;
+
+        for (string s : strs) {
+            string key = s;
+            sort(key.begin(), key.end()); // sort characters to form key
+            mp[key].push_back(s);
+        }
+
+        // Collect the grouped anagrams
+        vector<vector<string>> result;
+        for (auto& entry : mp) {
+            result.push_back(entry.second);
+        }
+
+        return result;
+    }
+};
+
+int main() {
+    Solution obj;
+    vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+    vector<vector<string>> grouped = obj.groupAnagrams(strs);
+
+    cout << "[ ";
+    for (auto group : grouped) {
+        cout << "[ ";
+        for (auto word : group) {
+            cout << word << " ";
+        }
+        cout << "] ";
+    }
+    cout << "]" << endl;
+
+    return 0;
+}
